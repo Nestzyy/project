@@ -1,0 +1,540 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ดาวน์โหลดเอกสาร</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* ================================
+   RESET & BASE SETUP
+   ================================ */
+*{ box-sizing:border-box; }
+html,body{ overflow-x:hidden; font-family:"Prompt", sans-serif; }
+:root{ --header-h:72px; }
+@media (max-width:992px){ :root{ --header-h:64px; } }
+
+body {
+  margin: 0;
+  padding: 0;
+    /* กัน header fixed ทับคอนเทนต์ */
+  padding-top: var(--header-h);
+  margin: 0;
+}
+
+.header{
+  position:fixed; top:0; left:0; right:0;
+  z-index:1000; background:#fff;
+  box-shadow:0 2px 6px rgba(0,0,0,.08);
+}
+.nav-container{ height:var(--header-h); display:flex; align-items:center; justify-content:space-between; padding:0 1.5rem; }
+
+/* Header height (desktop/mobile) */
+:root { --header-h: 72px; }
+@media (max-width: 992px) { :root { --header-h: 64px; } }
+
+/* ================================
+   HEADER (เหมือนหน้า Dashboard)
+   ================================ */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.nav-container {
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+}
+
+/* โลโก้ ASCENDER */
+/* ===== LOGO ASCENDER (เหมือน Dashboard เป๊ะ) ===== */
+.logo{ display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.5rem; color:#1a1a1a; }
+.logo-icon{ width:44px; height:44px; border-radius:50%; overflow:hidden; background:#6b8e5a; display:flex; align-items:center; justify-content:center; }
+.logo-icon img{ width:100%; height:100%; object-fit:cover; }
+
+/* เมนูหลัก */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+  font-size: 1.125rem;
+}
+.nav-menu li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  transition: color .3s ease;
+}
+.nav-menu li a:hover { color: #40e371; }
+
+/* ปุ่ม Login / สำหรับพนักงาน */
+.nav-btn {
+  background-color: #6b8e5a !important;
+  color: #fff !important;
+  padding: 0.65rem 1.6rem !important;
+  border-radius: 25px !important;
+  text-decoration: none !important;
+  font-weight: 700;
+  transition: all .3s ease !important;
+}
+.nav-btn:hover {
+  background-color: #4a7c59 !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ปุ่ม hamburger สำหรับมือถือ */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 1.5px solid #2f3b2f;
+  border-radius: 10px;
+  width: 44px; height: 44px;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ===== เมนูมือถือ ===== */
+@media (max-width: 992px) {
+  .menu-toggle { display: inline-block; }
+
+  .nav-menu { display: none; }
+
+  .nav-menu.active {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: var(--header-h);
+    left: 0; right: 0; bottom: 0;
+    background: #fff;
+    padding: 8px 14px 12px;
+    gap: 6px;
+    overflow-y: auto;
+    border-top: 1px solid #eee;
+    z-index: 1001;
+  }
+
+  .nav-menu li a {
+    display: block;
+    width: 100%;
+    padding: 14px 10px;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    text-align: center;
+    white-space: normal;
+    word-break: break-word;
+  }
+
+  .nav-btn {
+    width: 100% !important;
+    font-size: 1.25rem;
+    padding: 1rem 1.2rem !important;
+    border-radius: 12px !important;
+    text-align: center;
+  }
+
+  body.menu-open { overflow: hidden; }
+}
+
+/* ===== เมนูผู้ใช้ (User dropdown) ===== */
+.user-menu { position: relative; }
+.user-button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: .35rem .5rem;
+  border-radius: 999px;
+}
+.user-button:hover { background: rgba(0,0,0,.06); }
+
+.avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #4a7c59, #6b8e5a);
+  color: #fff;
+  font-weight: 700;
+}
+.avatar.lg { width: 40px; height: 40px; font-size: 1rem; }
+
+.user-name { font-weight: 600; color: #333; }
+.chev { opacity: .7; }
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  width: 280px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+  overflow: hidden;
+  z-index: 9999;
+}
+.hidden { display: none; }
+.dropdown-header {
+  display: flex;
+  gap: .8rem;
+  align-items: center;
+  padding: 14px 14px 10px;
+  background: linear-gradient(135deg, #f6faf8, #ffffff);
+  border-bottom: 1px solid #eef2ef;
+}
+.dropdown-header .info .name { font-weight: 700; color: #1b2b21; line-height: 1.2; }
+.dropdown-header .info .email { font-size: .9rem; color: #667; }
+.dropdown-body { padding: 8px; }
+.dropdown-body .item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: 10px 10px;
+  border-radius: 10px;
+  color: #233;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+}
+.dropdown-body .item:hover { background: #f3f7f5; }
+.logout-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: #b01d1d;
+  font-weight: 600;
+}
+
+/* ================================
+   DOCUMENT PAGE BODY
+   ================================ */
+/* ================================
+   DOCUMENT PAGE — LIST VIEW
+   ================================ */
+:root{
+  --brand:#2E8B57;
+  --brand-2:#3FBF94;
+  --ink:#2e3c35;
+  --rail:#E3EAE6;
+  --card:#fff;
+  --shadow:0 8px 22px rgba(40,80,60,.10);
+  --shadow-lg:0 12px 28px rgba(40,80,60,.15);
+}
+
+body{
+  background: radial-gradient(140% 120% at 50% -20%, #F5F9F7 0%, #EFF4F1 55%, #E8F1EC 100%);
+  color:#2e3c35;
+}
+
+/* กล่องหลัก */
+.container{
+  background: var(--card);
+  border:1px solid var(--rail);
+  border-radius: 20px;
+  max-width: 1000px;
+  margin: 1% auto 60px;
+  padding: clamp(22px,3.6vw,38px);
+  box-shadow: var(--shadow);
+}
+
+/* แถวหัวข้อ + ค้นหา */
+.section-header{
+  display:flex; align-items:center; gap:14px;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.section-title{
+  margin:0;
+  color:#0b3d2e;
+  font-weight:800;
+  font-size: clamp(22px,3.4vw,30px);
+  letter-spacing:.2px;
+}
+.section-tools{
+  display:flex; align-items:center; gap:10px;
+  width: min(360px, 58%);
+}
+#doc-search{
+  flex:1;
+  appearance:none;
+  border:1px solid var(--rail);
+  border-radius: 12px;
+  padding: .7rem .9rem;
+  font: inherit;
+  color: var(--ink);
+  background:#fff;
+  outline: none;
+  box-shadow: 0 0 0 0 rgba(0,0,0,0);
+  transition: box-shadow .2s ease, border-color .2s ease, background .2s ease;
+}
+#doc-search::placeholder{ color:#8aa29a; }
+#doc-search:focus{
+  border-color: color-mix(in srgb, var(--brand) 45%, #fff);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 18%, #fff);
+}
+
+/* ==== LIST MODE (แนวตั้งแถวเดียว) ==== */
+.document-list{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.document-item{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:#fff;
+  border:1px solid var(--rail);
+  border-left:6px solid var(--brand);
+  border-radius:14px;
+  padding:16px 20px;
+  text-decoration:none;
+  color:inherit;
+  transition: all .25s ease;
+}
+.document-item:hover{
+  transform: translateX(8px);
+  background: color-mix(in srgb, var(--brand-2) 8%, #fff);
+  box-shadow: var(--shadow-lg);
+}
+.document-icon{
+  width:42px; height:42px;
+  border-radius:10px;
+  display:grid; place-items:center;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  color:#fff; font-size:20px; flex-shrink:0;
+}
+.document-title{
+  flex:1;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+  word-break: break-word;
+}
+.download-icon{
+  color: var(--brand);
+  font-size: 20px;
+  opacity: .85;
+  transition: transform .2s ease;
+}
+.document-item:hover .download-icon{ transform: translateY(-2px); }
+
+.badge{
+  display:inline-block;
+  margin-left:8px;
+  padding:.15rem .55rem;
+  font-size:12px; font-weight:700;
+  border-radius:999px;
+  background:#F0FBF7; color:#157e57;
+  border:1px solid #cef0e2;
+}
+
+@media (max-width: 768px){
+  .container{ margin: 2% 16px 40px; padding: 22px 18px; }
+  .section-header{ flex-direction: column; align-items: stretch; gap:10px; }
+  .section-tools{ width:100%; }
+  .document-title{ font-size:14px; }
+}
+.page{
+  /* ให้ส่วนคอนเทนต์ยืดกินพื้นที่ที่เหลือ ดัน footer ลงล่าง */
+  flex: 1 0 auto;
+}
+footer{ margin-top: auto; }
+</style>
+</head>
+<body>
+{% include 'header_emp.html' %}
+ <main class="page">
+  <div class="container">
+    <div class="section-header">
+      <h1 class="section-title">ดาวน์โหลดเอกสาร</h1>
+      <div class="section-tools">
+        <input id="doc-search" type="search" placeholder="พิมพ์เพื่อค้นหาเอกสาร…">
+      </div>
+    </div>
+
+    <div class="document-list">
+
+      <a href="{% static 'ACD001.doc' %}" class="document-item" target="_blank" data-title="acd_hr_001 ใบสมัครงาน บริษัท แอสเซนเดอร์ จำกัด">
+        <div class="document-icon">📄</div>
+        <div class="document-title">
+          ACD_HR_001_ใบสมัครงาน_บริษัท_แอสเซนเดอร์_จำกัด
+          <span class="badge">DOC</span>
+        </div>
+        <div class="download-icon">⬇️</div>
+      </a>
+
+      <a href="{% static 'ACD004.doc' %}" class="document-item" target="_blank" data-title="acd_hr_004 เอกสารรักษาความลับของบริษัท แอสเซนเดอร์ จำกัด">
+        <div class="document-icon">📄</div>
+        <div class="document-title">
+          ACD_HR_004_เอกสารรักษาความลับของบริษัท_แอสเซนเดอร์_จำกัด
+          <span class="badge">DOC</span>
+        </div>
+        <div class="download-icon">⬇️</div>
+      </a>
+
+      <a href="{% static 'ACD006.doc' %}" class="document-item" target="_blank" data-title="acd_hr_006 ตารางค่าปรับ พนักงาน">
+        <div class="document-icon">📄</div>
+        <div class="document-title">
+          ACD_HR_006_เอกสารตารางการเสียค่าปรับของพนักงานแก้ไขเพิ่มเติมลงวันที่
+          <span class="badge">DOC</span>
+        </div>
+        <div class="download-icon">⬇️</div>
+      </a>
+
+      <a href="{% static 'ACD007.doc' %}" class="document-item" target="_blank" data-title="acd_hr_007 ข้อกำหนดพนักงาน call center เหมาจ้าง หัก 3%">
+        <div class="document-icon">📄</div>
+        <div class="document-title">
+          ACD_HR_007_เอกสารข้อกำหนดในการทำงานของพนักงาน_Call_center_เหมาจ้างหัก3%
+          <span class="badge">DOC</span>
+        </div>
+        <div class="download-icon">⬇️</div>
+      </a>
+
+      <a href="{% static 'ACD007.1.doc' %}" class="document-item" target="_blank" data-title="acd_hr_007 ข้อกำหนดพนักงาน call center หักประกันสังคม">
+        <div class="document-icon">📄</div>
+        <div class="document-title">
+          ACD_HR_007_เอกสารข้อกำหนดในการทำงานของพนักงาน_Call_center_หักประกันสังคม
+          <span class="badge">DOC</span>
+        </div>
+        <div class="download-icon">⬇️</div>
+      </a>
+
+      <a href="{% static 'ACD014.docx' %}" class="document-item" target="_blank" data-title="acd_hr_014 ใบเบิกเงินเดือนล่วงหน้า">
+        <div class="document-icon">📄</div>
+        <div class="document-title">
+          ACD_HR_014_แบบฟอร์มใบเบิกเงินเดือนล่วงหน้า
+          <span class="badge">DOCX</span>
+        </div>
+        <div class="download-icon">⬇️</div>
+      </a>
+
+      <a href="{% static 'ACD016.docx' %}" class="document-item" target="_blank" data-title="acd_hr_016 เบิก/ยืมทรัพย์สิน อุปกรณ์บริษัท">
+        <div class="document-icon">📄</div>
+        <div class="document-title">
+          ACD_HR_016_แบบฟอร์มเบิก_ยืมทรัพย์สิน_อุปกรณ์บริษัทฯ
+          <span class="badge">DOCX</span>
+        </div>
+        <div class="download-icon">⬇️</div>
+      </a>
+
+      <a href="{% static 'ACD017.docx' %}" class="document-item" target="_blank" data-title="acd_hr_017 หนังสือชี้แจง ข้อบังคับเกี่ยวกับการทำงาน">
+        <div class="document-icon">📄</div>
+        <div class="document-title">
+          ACD_HR_017_หนังสือชี้แจง_เรื่องข้อบังคับเกี่ยวกับการทำงานและข้อ
+          <span class="badge">DOCX</span>
+        </div>
+        <div class="download-icon">⬇️</div>
+      </a>
+
+      <a href="{% static 'ACD018.docx' %}" class="document-item" target="_blank" data-title="acd_hr_018 หนังสือชี้แจง ข้อบังคับเกี่ยวกับการทำงาน">
+        <div class="document-icon">📄</div>
+        <div class="document-title">
+          ACD_HR_018_หนังสือชี้แจง_เรื่องข้อบังคับเกี่ยวกับการทำงานและข้อ
+          <span class="badge">DOCX</span>
+        </div>
+        <div class="download-icon">⬇️</div>
+      </a>
+      </div>
+      </div>
+      </main>
+  {% include 'footer.html' %}
+
+  <script>
+      (function(){
+    const btn = document.getElementById('userMenuBtn');
+    const dd  = document.getElementById('userDropdown');
+    if(!btn || !dd) return;
+
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      const isHidden = dd.classList.contains('hidden');
+      dd.classList.toggle('hidden', !isHidden);
+      this.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function(){
+      if(!dd.classList.contains('hidden')){
+        dd.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && !dd.classList.contains('hidden')){
+        dd.classList.add('hidden');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+
+
+    function toggleMenu(){
+      const menu = document.getElementById('nav-menu');
+      const open = !menu.classList.contains('active');
+      menu.classList.toggle('active', open);
+      document.body.classList.toggle('menu-open', open);
+      }
+
+    (function(){
+      const input = document.getElementById('doc-search');
+      const items = Array.from(document.querySelectorAll('.document-item'));
+
+      if(!input || !items.length) return;
+
+      const norm = s => s.toLowerCase().trim();
+      input.addEventListener('input', () => {
+        const q = norm(input.value);
+        items.forEach(el => {
+          const title = norm(el.dataset.title || el.textContent || '');
+          el.style.display = title.includes(q) ? '' : 'none';
+        });
+      });
+    })();
+
+    (function(){
+  const input = document.getElementById('doc-search');
+  const items = Array.from(document.querySelectorAll('.document-item'));
+  const main = document.querySelector('main.page');
+
+  const norm = s => s.toLowerCase().trim();
+
+  function adjustPageHeight(){
+        // ดันความสูงขั้นต่ำของ main ให้เต็ม viewport
+        const vh = window.innerHeight - document.querySelector('.header').offsetHeight;
+        main.style.minHeight = vh + 'px';
+      }
+
+      if (input && items.length){
+        input.addEventListener('input', () => {
+          const q = norm(input.value);
+          items.forEach(el => {
+            const title = norm(el.dataset.title || el.textContent || '');
+            el.style.display = title.includes(q) ? '' : 'none';
+          });
+          adjustPageHeight();
+        });
+      }
+
+      window.addEventListener('resize', adjustPageHeight);
+      adjustPageHeight();
+    })();
+  </script>
+
+</body>
+</html>

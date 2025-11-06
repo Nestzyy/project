@@ -1,0 +1,231 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us - ASCENDER</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+
+  <style>
+    /* พื้นหลังสวยๆ */
+    body{
+      background: linear-gradient(135deg, #0b3d2e 0%, #1a5f47 100%);
+      min-height:100vh;
+      color:#0b3d2e;
+    }
+
+    /* ===== Navbar (ถ้ามีสไตล์ใน style.css แล้ว จะซ้ำซ้อนได้ ไม่มีปัญหา) ===== */
+    .header{ background:#0b3d2e; color:#fff; }
+    .nav-container{ max-width:1200px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; }
+    .logo{ display:flex; align-items:center; gap:10px; font-weight:800; color:#fff; }
+    .logo-icon img{ width:40px; height:40px; border-radius:50%; }
+    .nav-menu{ list-style:none; display:flex; gap:20px; margin:0; padding:0; }
+    .nav-menu a{ color:#fff; text-decoration:none; font-weight:600; }
+    .nav-btn{ background:#00d084; color:#fff !important; padding:8px 14px; border-radius:20px; }
+
+    /* ===== Layout ส่วนติดต่อ ===== */
+    .contact-wrapper{
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 16px;
+    }
+
+    /* สองคอลัมน์: ซ้าย = info, ขวา = form */
+    .contact-grid{
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;  /* ซ้ายกว้างนิดๆ */
+      gap: 18px;
+    }
+
+    .contact-card{
+      border-radius: 16px;
+      box-shadow: 0 14px 40px rgba(0,0,0,.18);
+      overflow: hidden;
+      background:#093423;           /* กรอบนอกเป็นเขียวเข้ม */
+      padding: 18px;
+    }
+
+    /* กล่องย่อยด้านใน (พื้นขาว) */
+    .inner{
+      background:#fff;
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    /* ซ้าย: ข้อมูล */
+    .contact-info{
+      color:#e8fff4;
+      background:#063321;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .contact-info h2{
+      margin:0 0 8px; color:#eafff6;
+    }
+    .contact-info p{ color:#c4f1de; margin:.25rem 0; }
+    .social{ display:flex; gap:12px; margin-top:10px; }
+    .social-link{ display:inline-flex; width:38px; height:38px; align-items:center; justify-content:center; border-radius:999px; background:#fff; }
+    .social-link img{ width:24px; height:24px; display:block; }
+
+    /* ขวา: ฟอร์ม */
+    .contact-form h2{ margin:0 0 16px; color:#0b3d2e; }
+    .form-group{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:12px; }
+    .form-group:nth-child(3){ grid-template-columns: 1fr; } /* แถว "เรื่อง" 1 ช่อง */
+    .form-group:nth-child(4){ grid-template-columns: 1fr; } /* แถว textarea 1 ช่อง */
+
+    .contact-form input,
+    .contact-form textarea{
+      width:100%;
+      padding:12px 14px;
+      border:1px solid #e5efe9;
+      border-radius:10px;
+      background:#f8fdfc;
+      outline:none;
+      font-size:15px;
+      color:#123c2d;
+    }
+    .contact-form textarea{ min-height:160px; resize:vertical; }
+
+    .submit-btn{
+      background:#0b3d2e; color:#fff; border:0; padding:10px 18px;
+      border-radius:10px; font-weight:700; cursor:pointer;
+      box-shadow:0 4px 12px rgba(11,61,46,.25);
+    }
+    .submit-btn:hover{ filter:brightness(.95); }
+
+    
+    
+    :root{ --nav-h: 64px; }                /* ค่าเริ่มต้นกันเหนียว */
+
+    /* ทำ navbar ลอย (ถ้าคุณไม่ได้ fixed อยู่แล้วจะไม่มีผลเสีย) */
+    .header{
+      position: fixed; top:0; left:0; right:0;
+      z-index: 1000;
+      background: #fff;                   /* กันโปร่งจนเห็นพื้นหลังซ้อน */
+      box-shadow: 0 2px 10px rgba(0,0,0,.06);
+    }
+
+    /* ชดเชยระยะให้คอนเทนต์ทั้งหน้าไม่ไปซ่อนใต้ header */
+    body{ padding-top: var(--nav-h); }
+
+    /* เวลาเลื่อนลิงก์แบบ anchor (#contact) ให้หยุดใต้ navbar พอดี */
+    [id]{ scroll-margin-top: calc(var(--nav-h) + 12px); }
+
+    /* จัดหน้า detail ให้อ่านง่าย */
+    main.content{ max-width: 1000px; margin: 0 auto; padding: 16px; }
+    .event-img img{ max-width:100%; height:auto; display:block; margin: 8px auto; }
+    /* ===== NAVBAR BASE ===== */
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Prompt,Arial,sans-serif;}
+
+.header{
+  position:fixed; top:0; left:0; right:0;
+  background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.08);
+  z-index:1000;
+}
+.nav-container{
+  max-width:1200px; margin:0 auto; padding:10px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+.logo{display:flex; align-items:center; gap:10px; font-weight:600; color:#1f2937;}
+.logo-icon{display:flex; align-items:center;}
+.logo-icon img{width:44px; height:44px; object-fit:contain; display:block;}
+
+.nav-menu{
+  list-style:none; margin:0; padding:0;
+  display:flex; align-items:center; gap:20px;
+}
+.nav-menu a{
+  text-decoration:none; color:#374151; font-weight:500;
+}
+.nav-btn{
+  padding:8px 14px; border:1px solid #10b981; border-radius:10px;
+  color:#065f46; font-weight:600;
+}
+
+/* ดันคอนเทนต์ลงให้ไม่โดนทับ */
+:root{ --nav-h:72px; }
+body{ padding-top:var(--nav-h); }
+
+/* ===== HERO / SLIDES ===== */
+.hero{ position:relative; overflow:hidden; height:420px; }
+.slideshow-container{ position:relative; width:100%; height:100%; }
+.slide{ position:absolute; inset:0; opacity:0; transition:opacity 1.2s; }
+.slide.active{ opacity:1; }
+.slide img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* จุดบอกสไลด์ */
+.slide-indicators{
+  position:absolute; left:0; right:0; bottom:14px; display:flex; gap:8px; justify-content:center;
+}
+.dot{ width:10px; height:10px; border-radius:50%; background:#e5e7eb; cursor:pointer; }
+.dot.active{ background:#10b981; }
+  </style>
+</head>
+<body>
+{% include 'header.html' %}
+
+  <main class="contact-wrapper">
+    <!-- กรอบนอก (พื้นเขียวเข้ม) -->
+    <div class="contact-card">
+      <!-- สองคอลัมน์ -->
+      <div class="contact-grid">
+
+        <!-- ซ้าย: ข้อมูลติดต่อ -->
+        <section class="contact-info">
+          <h2>Contact Information</h2>
+          <p>Say something.</p>
+          <p>📞 062-732-5912 (HR)</p>
+          <p>✉️ hrherboloid@gmail.com</p>
+          <p>
+            📍 ที่อยู่: 399/91 หมู่ที่ 13 ถ.กิ่งแก้ว 25/1 ต.ราชาเทวะ อ.บางพลี
+            จ.สมุทรปราการ รหัสไปรษณีย์ 10540
+          </p>
+
+          <div class="social">
+            <a href="https://www.facebook.com/share/1ZLzRttViQ/" class="social-link" aria-label="Facebook" target="_blank" rel="noopener">
+              <img src="{% static 'facebook.png' %}" alt="Facebook">
+            </a>
+            <a href="https://www.instagram.com/ascender_co?igsh=YzBrbGViNGVya3Nl" class="social-link" aria-label="Instagram" target="_blank" rel="noopener">
+              <img src="{% static 'instagram.png' %}" alt="Instagram">
+            </a>
+            <a href="https://youtube.com/@ascender_co?si=0fmLXmS3B8kgXQRU" class="social-link" aria-label="YouTube" target="_blank" rel="noopener">
+              <img src="{% static 'youtube.png' %}" alt="YouTube">
+            </a>
+            <a href="https://www.tiktok.com/@hr.ascender?_t=ZS-8zSzsxC6Klp&_r=1" class="social-link" aria-label="TikTok" target="_blank" rel="noopener">
+              <img src="{% static 'tik-tok.png' %}" alt="TikTok">
+            </a>
+          </div>
+        </section>
+
+        <!-- ขวา: ฟอร์ม (พื้นขาว) -->
+        <section class="contact-form inner" id="contact">
+          <h2>Contact Us</h2>
+          <form method="post" action="">
+            {% csrf_token %}
+            <div class="form-group">
+              <input type="text" name="first_name" placeholder="ชื่อ">
+              <input type="text" name="last_name" placeholder="นามสกุล">
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" placeholder="อีเมล">
+              <input type="text" name="phone" placeholder="หมายเลขโทรศัพท์">
+            </div>
+            <div class="form-group">
+              <input type="text" name="subject" placeholder="เรื่อง">
+            </div>
+            <div class="form-group">
+              <textarea name="message" placeholder="ข้อความ"></textarea>
+            </div>
+            <button type="submit" class="submit-btn">ยืนยัน</button>
+          </form>
+        </section>
+
+      </div>
+    </div>
+  </main>
+  {% include 'footer.html' %}
+</body>
+</html>

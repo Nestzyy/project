@@ -1,0 +1,249 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCENDER Co., Ltd</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<style>
+    /* ===== NAVBAR BASE ===== */
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Prompt,Arial,sans-serif;}
+
+.header{
+  position:fixed; top:0; left:0; right:0;
+  background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.08);
+  z-index:1000;
+}
+.nav-container{
+  max-width:1200px; margin:0 auto; padding:10px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+.logo{display:flex; align-items:center; gap:10px; font-weight:600; color:#1f2937;}
+.logo-icon{display:flex; align-items:center;}
+.logo-icon img{width:44px; height:44px; object-fit:contain; display:block;}
+
+.nav-menu{
+  list-style:none; margin:0; padding:0;
+  display:flex; align-items:center; gap:20px;
+}
+.nav-menu a{
+  text-decoration:none; color:#374151; font-weight:500;
+}
+.nav-btn{
+  padding:8px 14px; border:1px solid #10b981; border-radius:10px;
+  color:#065f46; font-weight:600;
+}
+
+/* ดันคอนเทนต์ลงให้ไม่โดนทับ */
+:root{ --nav-h:72px; }
+body{ padding-top:var(--nav-h); }
+
+/* ===== HERO / SLIDES ===== */
+.hero{ position:relative; overflow:hidden; height:420px; }
+.slideshow-container{ position:relative; width:100%; height:100%; }
+.slide{ position:absolute; inset:0; opacity:0; transition:opacity 1.2s; }
+.slide.active{ opacity:1; }
+.slide img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* จุดบอกสไลด์ */
+.slide-indicators{
+  position:absolute; left:0; right:0; bottom:14px; display:flex; gap:8px; justify-content:center;
+}
+.dot{ width:10px; height:10px; border-radius:50%; background:#e5e7eb; cursor:pointer; }
+.dot.active{ background:#10b981; }
+</style>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="../static/logo.jpg" alt="ASCENDER Logo">
+                </div>
+                <a style="text-decoration: none; color: black;" href="index.html">ASCENDER</a>
+
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'Applywork' %}">สมัครงาน</a></li>
+                    <li><a href="{% url 'All1' %}">ข่าวประชาสัมพันธ์</a></li>
+                    <li><a href="{% url 'aboutme' %}">เกี่ยวกับเรา</a></li>
+                    <li><a href="#contact">ติดต่อ</a></li>
+                    <li><a href="{% url 'login' %}" class="nav-btn">สำหรับพนักงานประจำ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="search-section">
+            <input type="text" class="search-input" placeholder="ค้นหางาน...">
+            <button class="search-btn">ค้นหา</button>
+        </section>
+
+        <div class="job-details">
+            <div class="section-header">
+                <h1 class="section-title">นักศึกษาฝึกงาน</h1>
+                <button class="post-job-btn" a href = "jobform.html">สมัคร</button>
+            </div>
+
+            <div class="job-categories">
+                <button class="category-btn active">Marketing</button>
+                <button class="category-btn">Video Editor</button>
+                <button class="category-btn">Graphic Designer</button>
+                <button class="category-btn">Human Resources</button>
+                <button class="category-btn">Account</button>
+                <button class="category-btn">MC Livestream</button>
+                <button class="category-btn">IT</button>
+                <button class="category-btn ">Tele Sale</button>
+                <button class="category-btn ">Translator [English to Thai]</button>
+                <button class="category-btn ">Content Writer</button>
+                <button class="category-btn ">Content Creator</button>
+                <button class="category-btn ">Creative</button>
+                <button class="category-btn ">UX/UI</button>
+                <button class="category-btn ">ช่างภาพ</button>
+            </div>
+
+            <div class="job-section">
+                <h3>คุณสมบัติ</h3>
+                <ul>
+                    <li>กำลังศึกษาขั้นปริญญาตรี</li>
+                    <li>ไม่จำกัดเพศ</li>
+                    <li>มีทักษะที่ดีต่อเพื่อนร่วมงานและลูกค้า</li>
+                    <li>สามารถเข้าร่วมกิจกรรมของบริษัทฯได้</li>
+                    <li>ฝึกงานอย่างน้อย 4 เดือน</li>
+                </ul>
+            </div>
+
+            <div class="job-section">
+                <h3>สวัสดิการ</h3>
+                <ul>
+                    <li>กำหนดเวลา-สุกร์ 9:00-17:30 น.</li>
+                    <li>หยุดเสาร์-อาทิตย์ และวันหยุดนักขัตฤกษ์</li>
+                    <li><span class="highlight">ฟรี! ชา กาแฟ ขนม น้ำดื่ม เติบพลังตลอดวัน!</span></li>
+                    <li>มีผู้เลี้ยงสอดดูและช่วยเหลือดีต่อ</li>
+                    <li>มีทีม (สำหรับนักศึกษาชาย)</li>
+                    <li>บรรยากาศเต็นกันเอง</li>
+                </ul>
+            </div>
+
+            <div class="job-section">
+                <h3>รายละเอียดงาน</h3>
+                <div class="contact-info">
+                    <p><strong>สถานที่ฝึกงาน เลขที่ 399/91 ม.13 ถ.กิ่งแก้ว ช.25/1 ต.ราชาเทวะ อ.บางพลี จ.สมุทรปราการ 10540</strong></p>
+                    
+                    <p><strong>1. ร่วมบริหารจัดการร้องค้องทางการบริหายและบริหารกิจกรรมบรรพาทางการตลาดออนไลน์ (Lazada, Shopee, Facebook, TikTok Shop, Website etc.)</strong></p>
+                    
+                    <p><strong>2. วิเคราะห์วางแผนเชิงกลยุทธ์ ประสานงานแผนกมาตรการตลาด และดำเนินการตามกลยุทธ์ทางการตลาดออนไลน์-ออฟไลน์ของบริษัท เพื่อส่งเสริมการขาย</strong></p>
+                    
+                    <p><strong>3. จัดการค้นคว้าหาโอกาสในร้องออนไลน์ใหม่ๆ เพื่อประโยชน์กิจกรรมธุรกิจในแพลตฟอร์มออนไลน์</strong></p>
+                    
+                    <p><strong>4. สำรวจตู้เบื้องและพฤติกรรมบริการทางการตลาดออนไลน์-ออฟไลน์</strong></p>
+                    
+                    <p><strong>5. ประสานงานกับทีมเพื่อพัฒนาแคมเปญและโปรโมชั่นสื่อออนไลน์ เข้าใจ Tools ต่างๆ และสามารถ Support ทีมได้</strong></p>
+                    
+                    <p><strong>6. รับผิดชอบด้านงานต่างๆ ที่ได้รับมอบหมายเพิ่มเติม</strong></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Add interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category button interactions
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active class from all buttons in the same row
+                    const sameRow = this.parentNode.querySelectorAll('.category-btn');
+                    sameRow.forEach(b => b.classList.remove('active'));
+                    
+
+                    this.classList.add('active');
+                });
+            });
+
+
+            const searchInput = document.querySelector('.search-input');
+            const searchBtn = document.querySelector('.search-btn');
+            
+            searchBtn.addEventListener('click', function() {
+                const searchTerm = searchInput.value.trim();
+                if (searchTerm) {
+                    alert(`ค้นหา: ${searchTerm}`);
+                }
+            });
+
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    searchBtn.click();
+                }
+            });
+
+
+           
+        });
+
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // รีเซ็ตปุ่มทั้งหมดให้เป็นขาว
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                
+                // อันที่เลือกเปลี่ยนเป็นเขียว+ขยาย
+                this.classList.add('active');
+            });
+        });
+
+    </script>
+    <footer class="footer">
+  <div class="footer-container">
+    <!-- โลโก้ + ข้อมูลติดต่อ -->
+    <div class="footer-left">
+      <div class="footer-logo">
+        <img src="../static/logo.jpg" alt="ASCENDER Logo">
+        <span>ASCENDER</span>
+      </div>
+      <p>
+        388 อาคาร เอ็กซ์เชนจ์ ทาวเวอร์ ชั้น 29 ยูนิต 2901-2904<br>
+        ถนน สุขุมวิท แขวงคลองเตย จังหวัด กรุงเทพมหานคร<br>
+        รหัสไปรษณี 10110
+      </p>
+      <p>โทรศัพท์ : 062-732-5912</p>
+      <p>email : hrherbolood@gmail.com</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- Our Class -->
+    <div class="footer-column">
+      <h4>Our Class</h4>
+      <ul>
+        <li><a href="#">Beginner Class</a></li>
+        <li><a href="#">Intermediate Class</a></li>
+        <li><a href="#">Expert Class</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
